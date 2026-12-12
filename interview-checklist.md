@@ -35,11 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.Module 1:The basic architecture of this is we have a user interface which takes input of users in the form of queries. After this there is a middleware which passes this query to the gemini model through a API key.The gemini model returns a response for this query and we handle the case of key failure or empty response by showing a error message.
+
 2.
+
 3.
-4.
-5.
+
+4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
+
+5.The model gets the query sent by the user in the form of text.
+
 6.
-7.
-8.
+
+7.Module 1: The cost is based on the token count for each response we asked 2 questions 1 with 86 tokens and other costing 136 tokens and the speed is mostly affected by the gemini api's response time as 1st response came in 0.8s while another response took 4 seconds.
+
+8.Module 1: Currently we have built an interface where we use the computing power of Gemini model to get response for certain queries and provide the response by the model to the user.It abstracts the number of attempts it took and the time for each attempt,etc. by providing just the token costed and time taken as a summary to user.The flow is user sends a query this query gets forwarded to the gemini api and the response by gemini api is then presented to the user.In this flow certain issues like a empty response message or api failure cases are handled.
