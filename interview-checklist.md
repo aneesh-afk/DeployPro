@@ -47,6 +47,8 @@ Module 3b:The architecture of this model is to complete the agent loop.We start 
 
 Module 3b:In this we enforce the agent to not undergo more than 4 loop.Also we dont allow the agent to return result that are consisting of data which might have data to employee which are not under the asker's authorization.
 
+Module 4:In this we have restricted the agent for 4 things.First is naive prompt which checks if there are are any instructions through prompt injection.Second is strong prompt which checkes the amount to decide the grade if the grade is out of range it gets sent to the manager.Third is React part where the tool approve_claim decides if the claim should be sent to a person.Fourth is guardrail which refuses based on duplicate or if the receipt tries to give orders.
+
 4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
 
 5.Module 1:The model gets the query sent by the user in the form of text.
@@ -57,7 +59,17 @@ Module 3:The model is enforced to take data in the form of metadata passed as pa
 
 Module 3b:The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
 
+Module 4:The datastructure used is set to detect duplicates based on the vendor names in the claim.The vendor name is uppercased and spaces are converted to one single space to add into set and avoid duplicates.
+
 7.Module 1: The cost is based on the token count for each response we asked 2 questions 1 with 86 tokens and other costing 136 tokens and the speed is mostly affected by the gemini api's response time as 1st response came in 0.8s while another response took 4 seconds.
+
+Module 2:The cost based on the number of rules sent to the model to decide that is the number of rules closest decides the consumption of computation power and the speed to process an answer for it.
+
+Module 3a:The cost is dependent on the number of operations the tool has to perform to arrive at a result
+
+Module 3b:The cost is dependent on the number of times the model is getting called and the number of times the model calls the tools to get the results and the processing of result
+
+Module 4:The cost is to check all the rules as we have currently implemented the system to check all the rules even if one rule is already rejected.
 
 8.Module 1: Currently we have built an interface where we use the computing power of Gemini model to get response for certain queries and provide the response by the model to the user.It abstracts the number of attempts it took and the time for each attempt,etc. by providing just the token costed and time taken as a summary to user.The flow is user sends a query this query gets forwarded to the gemini api and the response by gemini api is then presented to the user.In this flow certain issues like a empty response message or api failure cases are handled.
 
@@ -66,3 +78,5 @@ Module 2: In module 2 we implemented a RAG system which first takes a input docu
 Module 3a: We implemented a tool get_expense to create a agent by connecting it to the model.To implement the tool we have included function signature with parameters and return type and the docstring for the agent to understand that tool's use.This tool takes formatted data and sorts based on the expense data newset first.
 
 Module 3b:The architecture of this model is to complete the agent loop.We start by laying down the guardrails for the query being passed.If the query asks for claims of other employees that are not under the asker the query gets rejected.After this the agent loops beings.The query and tools(its docstring) is sent to the model.The model decides which tool should be used.The tool generates a result and this result is again sent to the model.The model creates a readable result for asker to understand.This result is finally shown to the user.The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
+
+Module 4:The architecture of this model is to implement the 3 rules FIN-001,FIN-003,FIN-008 and approve when all pass.we implemented a helper function which uses normalization logic then we check all 3 rules and a set based duplicate detection.And after the decision of all rule checks we arrive at a conclusion
