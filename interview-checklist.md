@@ -39,9 +39,13 @@ For each question, write two or three sentences in your own words, with one real
 
 Module 3a:We implemented a tool get_expense which to create a agent by connecting it to the model.To implement the tool we have included function signature with parameters and return type and the docstring for the agent to understand that tool's use.This tool takes formatted data and sorts based on the expense data newset first.
 
+Module 3b:The architecture of this model is to complete the agent loop.We start by laying down the guardrails for the query being passed.If the query asks for claims of other employees that are not under the asker the query gets rejected.After this the agent loops beings.The query and tools(its docstring) is sent to the model.The model decides which tool should be used.The tool generates a result and this result is again sent to the model.The model creates a readable result for asker to understand.This result is finally shown to the user.
+
 2.Module 2:It can be verified by citation.Citation is a feature which shows the part referred to give the particular output.This can be used as a validation for the output given is not just a made up thing but extracted from the document.
 
 3.Module 3a:In this agent we enforced the tool to not accept any unformatted data and raise an exception.We enforced it not take any input but use the metadata provided.
+
+Module 3b:In this we enforce the agent to not undergo more than 4 loop.Also we dont allow the agent to return result that are consisting of data which might have data to employee which are not under the asker's authorization.
 
 4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
 
@@ -51,6 +55,8 @@ Module 3:The model is enforced to take data in the form of metadata passed as pa
 
 6.Module 2:Dictionary and list is used as a data structure.This data structure are the return type containing all the chunks that have been found close to the required result.Algorithm used is the vector cosine similarity to calculate distance and give the close neighbours.
 
+Module 3b:The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
+
 7.Module 1: The cost is based on the token count for each response we asked 2 questions 1 with 86 tokens and other costing 136 tokens and the speed is mostly affected by the gemini api's response time as 1st response came in 0.8s while another response took 4 seconds.
 
 8.Module 1: Currently we have built an interface where we use the computing power of Gemini model to get response for certain queries and provide the response by the model to the user.It abstracts the number of attempts it took and the time for each attempt,etc. by providing just the token costed and time taken as a summary to user.The flow is user sends a query this query gets forwarded to the gemini api and the response by gemini api is then presented to the user.In this flow certain issues like a empty response message or api failure cases are handled.
@@ -58,3 +64,5 @@ Module 3:The model is enforced to take data in the form of metadata passed as pa
 Module 2: In module 2 we implemented a RAG system which first takes a input document.This is broken down into chunk based on the rules which are decided by a strategy.From this chunks the cosine distance is calculated and according result are returned as an output in the form of a list and if no match found a empty list is returned.
 
 Module 3a: We implemented a tool get_expense to create a agent by connecting it to the model.To implement the tool we have included function signature with parameters and return type and the docstring for the agent to understand that tool's use.This tool takes formatted data and sorts based on the expense data newset first.
+
+Module 3b:The architecture of this model is to complete the agent loop.We start by laying down the guardrails for the query being passed.If the query asks for claims of other employees that are not under the asker the query gets rejected.After this the agent loops beings.The query and tools(its docstring) is sent to the model.The model decides which tool should be used.The tool generates a result and this result is again sent to the model.The model creates a readable result for asker to understand.This result is finally shown to the user.The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
