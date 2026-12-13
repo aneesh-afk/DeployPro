@@ -37,13 +37,17 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1:The basic architecture of this is we have a user interface which takes input of users in the form of queries. After this there is a middleware which passes this query to the gemini model through a API key.The gemini model returns a response for this query and we handle the case of key failure or empty response by showing a error message.
 
-2. Module 2:It can be verified by citation.Citation is a feature which shows the part referred to give the particular output.This can be used as a validation for the output given is not just a made up thing but extracted from the document.
+Module 3a:We implemented a tool get_expense which to create a agent by connecting it to the model.To implement the tool we have included function signature with parameters and return type and the docstring for the agent to understand that tool's use.This tool takes formatted data and sorts based on the expense data newset first.
 
-3.
+2.Module 2:It can be verified by citation.Citation is a feature which shows the part referred to give the particular output.This can be used as a validation for the output given is not just a made up thing but extracted from the document.
+
+3.Module 3a:In this agent we enforced the tool to not accept any unformatted data and raise an exception.We enforced it not take any input but use the metadata provided.
 
 4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
 
 5.Module 1:The model gets the query sent by the user in the form of text.
+
+Module 3:The model is enforced to take data in the form of metadata passed as parameter called the context for the tool.
 
 6.Module 2:Dictionary and list is used as a data structure.This data structure are the return type containing all the chunks that have been found close to the required result.Algorithm used is the vector cosine similarity to calculate distance and give the close neighbours.
 
@@ -52,3 +56,5 @@ For each question, write two or three sentences in your own words, with one real
 8.Module 1: Currently we have built an interface where we use the computing power of Gemini model to get response for certain queries and provide the response by the model to the user.It abstracts the number of attempts it took and the time for each attempt,etc. by providing just the token costed and time taken as a summary to user.The flow is user sends a query this query gets forwarded to the gemini api and the response by gemini api is then presented to the user.In this flow certain issues like a empty response message or api failure cases are handled.
 
 Module 2: In module 2 we implemented a RAG system which first takes a input document.This is broken down into chunk based on the rules which are decided by a strategy.From this chunks the cosine distance is calculated and according result are returned as an output in the form of a list and if no match found a empty list is returned.
+
+Module 3a: We implemented a tool get_expense to create a agent by connecting it to the model.To implement the tool we have included function signature with parameters and return type and the docstring for the agent to understand that tool's use.This tool takes formatted data and sorts based on the expense data newset first.
