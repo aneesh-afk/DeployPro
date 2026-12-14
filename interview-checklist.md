@@ -41,7 +41,15 @@ Module 3a:We implemented a tool get_expense which to create a agent by connectin
 
 Module 3b:The architecture of this model is to complete the agent loop.We start by laying down the guardrails for the query being passed.If the query asks for claims of other employees that are not under the asker the query gets rejected.After this the agent loops beings.The query and tools(its docstring) is sent to the model.The model decides which tool should be used.The tool generates a result and this result is again sent to the model.The model creates a readable result for asker to understand.This result is finally shown to the user.
 
+Module 6:The architecture of this module is to complete the CI part of this model.We created the required yml files such as eval and scenario.we found that 2 test cases where missing from scenarios.yml after testing it with the test files.Then we added the 2 other scenarios receipt-normal ,receipt-hidden-instruction and pushed it.After this the action was accepted.
+
+
+
 2.Module 2:It can be verified by citation.Citation is a feature which shows the part referred to give the particular output.This can be used as a validation for the output given is not just a made up thing but extracted from the document.
+
+Module 6:We verify it by comparing the scenarios with the test cases mentioned in the test file.There are also expected responses to compare the semantics and test if we are getting accurate result.
+
+
 
 3.Module 3a:In this agent we enforced the tool to not accept any unformatted data and raise an exception.We enforced it not take any input but use the metadata provided.
 
@@ -51,11 +59,17 @@ Module 4:In this we have restricted the agent for 4 things.First is naive prompt
 
 Module 5: Agent is not allowed to access the claims which are sent for manager_review. The agent is enforced not to change the status of this claim as approved or rejected if its declared as manager_review.
 
+
+
+
 4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
 
-5.Module 1:The model gets the query sent by the user in the form of text.
 
+
+5.Module 1:The model gets the query sent by the user in the form of text.
 Module 3:The model is enforced to take data in the form of metadata passed as parameter called the context for the tool.
+
+
 
 6.Module 2:Dictionary and list is used as a data structure.This data structure are the return type containing all the chunks that have been found close to the required result.Algorithm used is the vector cosine similarity to calculate distance and give the close neighbours.
 
@@ -64,6 +78,8 @@ Module 3b:The datastructure used is LanGraph which gets generated while the quer
 Module 4:The datastructure used is set to detect duplicates based on the vendor names in the claim.The vendor name is uppercased and spaces are converted to one single space to add into set and avoid duplicates.
 
 Module 5:The algorithm we are using is SHA-256 for hashing.We hash the 3 parts of our message claim_id,status,expiry_date using the key declared.Then we use hexdigest to get the character in 0-9 or a-f.
+
+
 
 7.Module 1: The cost is based on the token count for each response we asked 2 questions 1 with 86 tokens and other costing 136 tokens and the speed is mostly affected by the gemini api's response time as 1st response came in 0.8s while another response took 4 seconds.
 
@@ -75,6 +91,9 @@ Module 3b:The cost is dependent on the number of times the model is getting call
 
 Module 4:The cost is to check all the rules as we have currently implemented the system to check all the rules even if one rule is already rejected.
 
+Module 6:The cost in this in github's side to run the eval files.The run test cases takes a lot of time among the eval files.Other processes like installing dependencies and creating a vm takes comparatively less time.
+
+
 8.Module 1: Currently we have built an interface where we use the computing power of Gemini model to get response for certain queries and provide the response by the model to the user.It abstracts the number of attempts it took and the time for each attempt,etc. by providing just the token costed and time taken as a summary to user.The flow is user sends a query this query gets forwarded to the gemini api and the response by gemini api is then presented to the user.In this flow certain issues like a empty response message or api failure cases are handled.
 
 Module 2: In module 2 we implemented a RAG system which first takes a input document.This is broken down into chunk based on the rules which are decided by a strategy.From this chunks the cosine distance is calculated and according result are returned as an output in the form of a list and if no match found a empty list is returned.
@@ -83,4 +102,8 @@ Module 3a: We implemented a tool get_expense to create a agent by connecting it 
 
 Module 3b:The architecture of this model is to complete the agent loop.We start by laying down the guardrails for the query being passed.If the query asks for claims of other employees that are not under the asker the query gets rejected.After this the agent loops beings.The query and tools(its docstring) is sent to the model.The model decides which tool should be used.The tool generates a result and this result is again sent to the model.The model creates a readable result for asker to understand.This result is finally shown to the user.The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
 
-Module 4:The architecture of this model is to implement the 3 rules FIN-001,FIN-003,FIN-008 and approve when all pass.we implemented a helper function which uses normalization logic then we check all 3 rules and a set based duplicate detection.And after the decision of all rule checks we arrive at a conclusion
+Module 4:In this model is to implement the 3 rules FIN-001,FIN-003,FIN-008 and approve when all pass.we implemented a helper function which uses normalization logic then we check all 3 rules and a set based duplicate detection.And after the decision of all rule checks we arrive at a conclusion
+
+Module 5:In this module consists of implementing cryptography through hashing in our project.This enables security in our project.We implemented the SHA-256 algorithm with hexdigest().This encrypts three things claim_id,status,expritydate seperated by dots and provides a signature.We send this signature with the other 3 parts such that it gets verified at the other end.
+
+Module 6:The architecture of this module is to complete the CI part of this model.We created the required yml files such as eval and scenario.we found that 2 test cases where missing from scenarios.yml after testing it with the test files.Then we added the 2 other scenarios receipt-normal ,receipt-hidden-instruction and pushed it.After this the action was accepted.We verify it by comparing the scenarios with the test cases mentioned in the test file.There are also expected responses to compare the semantics and test if we are getting accurate result.The cost in this in github's side to run the eval files.The run test cases takes a lot of time among the eval files.Other processes like installing dependencies and creating a vm takes comparatively less time.
