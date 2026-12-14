@@ -49,6 +49,8 @@ Module 3b:In this we enforce the agent to not undergo more than 4 loop.Also we d
 
 Module 4:In this we have restricted the agent for 4 things.First is naive prompt which checks if there are are any instructions through prompt injection.Second is strong prompt which checkes the amount to decide the grade if the grade is out of range it gets sent to the manager.Third is React part where the tool approve_claim decides if the claim should be sent to a person.Fourth is guardrail which refuses based on duplicate or if the receipt tries to give orders.
 
+Module 5: Agent is not allowed to access the claims which are sent for manager_review. The agent is enforced not to change the status of this claim as approved or rejected if its declared as manager_review.
+
 4.Module 1: When a API call fails we retry upto 3 times and use exceptional backoff that is wait 1 second before the second attempt then 2 seconds before the third and then 4 second in third attempt and after 3 attempts the retry stops. If all 3 attempts fail a GeminiAPIerror is sent.
 
 5.Module 1:The model gets the query sent by the user in the form of text.
@@ -60,6 +62,8 @@ Module 3:The model is enforced to take data in the form of metadata passed as pa
 Module 3b:The datastructure used is LanGraph which gets generated while the query is being processed.It takes log of the actions being taken while the query is being processed.This helps in tracking about how the tokens were consumed to process the query by observing the number of calls made.
 
 Module 4:The datastructure used is set to detect duplicates based on the vendor names in the claim.The vendor name is uppercased and spaces are converted to one single space to add into set and avoid duplicates.
+
+Module 5:The algorithm we are using is SHA-256 for hashing.We hash the 3 parts of our message claim_id,status,expiry_date using the key declared.Then we use hexdigest to get the character in 0-9 or a-f.
 
 7.Module 1: The cost is based on the token count for each response we asked 2 questions 1 with 86 tokens and other costing 136 tokens and the speed is mostly affected by the gemini api's response time as 1st response came in 0.8s while another response took 4 seconds.
 
